@@ -5,6 +5,11 @@ import { toast } from "./ui.js";
 
 let recorder = null, recStart = 0, countdownTimer = null;
 
+function warnBeforeLeaving(event) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+
 export function toggleRecord() {
   if (recorder) recorder.stop();
   else if (countdownTimer) stopCountdown();
@@ -56,6 +61,8 @@ function startRecording() {
   const chunks = [];
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
   rec.onstop = () => {
+    window.removeEventListener("beforeunload", warnBeforeLeaving);
+
     videoTrack.stop();
     const ext = rec.mimeType.includes("mp4") ? "mp4" : "webm";
     const blob = new Blob(chunks, { type: rec.mimeType });
@@ -71,6 +78,7 @@ function startRecording() {
   };
   rec.start(1000);
   recorder = rec;
+  window.addEventListener("beforeunload", warnBeforeLeaving);
   recStart = performance.now();
   updateRecButton(recStart);
   log("> recording");
