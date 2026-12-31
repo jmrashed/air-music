@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Ghost Hunt (`game.html`): a 60 second shooting game for one or two players. Every hand is a pistol, up to four at once. Aim with your index finger, snap your thumb down to fire. Scores are kept per player and the best score is saved between visits.
+
 ### Changed
 
 - Hand tracking now falls back to the CPU if GPU setup fails. Press `D` to see which one is active.

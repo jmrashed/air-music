@@ -39,12 +39,14 @@ export async function startCamera() {
   return video.srcObject.getVideoTracks()[0];
 }
 
-export async function loadHandModel() {
+export async function loadHandModel(numHands = 2, confidence = 0.5) {
   const fileset = await FilesetResolver.forVisionTasks(`${MEDIAPIPE_URL}/wasm`);
   const create = delegate => HandLandmarker.createFromOptions(fileset, {
     baseOptions: { modelAssetPath: MODEL_URL, delegate },
     runningMode: "VIDEO",
-    numHands: 2,
+    numHands,
+    minHandPresenceConfidence: confidence,
+    minTrackingConfidence: confidence,
   });
   let delegate = "GPU";
   try {
@@ -53,7 +55,7 @@ export async function loadHandModel() {
     delegate = "CPU";
     landmarker = await create(delegate);
   }
-  delegateEl.textContent = delegate;
+  if (delegateEl) delegateEl.textContent = delegate;   // game.html has no stats panel
 }
 
 let lastVideoTime = -1;
