@@ -101,6 +101,8 @@ Open http://localhost:8000, click **Start playing** and allow camera access. If 
 
 When testing from a phone, use an HTTPS address. A plain HTTP link to your computer’s LAN address will not give the browser camera access.
 
+If the camera stops while you play, Air Strings saves any active recording and returns to the start screen. Reconnect the camera or restore permission, then click **Try again** to resume with the same instrument.
+
 ### Requirements
 
 - A recent Chromium-based browser, Firefox or Safari with WebGL and Web Audio

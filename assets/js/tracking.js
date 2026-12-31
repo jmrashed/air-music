@@ -34,7 +34,9 @@ export function stopCamera() {
 export async function startCamera() {
   stopCamera();
   video.srcObject = await openCamera();
+  lastVideoTime = -1;
   await video.play();
+  return video.srcObject.getVideoTracks()[0];
 }
 
 export async function loadHandModel() {

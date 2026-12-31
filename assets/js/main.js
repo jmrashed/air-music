@@ -1,9 +1,9 @@
 import { CHORDS, CHORD_BY_FINGERS, HARP, MODE_HINTS, OPEN, PIANO_LOW, PIANO_OCTAVES } from "./config.js";
 import { audioState, isAudioReady, pianoBuffer, playNote, pluckBuffer, startAudio } from "./audio.js";
-import { audioStateEl, bar, fpsEl, handsEl, helpDialog, log, modeButtons, recBtn, startBtn, startScreen } from "./dom.js";
+import { audioStateEl, bar, coachEl, fpsEl, handsEl, helpDialog, log, modeButtons, recBtn, startBtn, startScreen, video } from "./dom.js";
 import { checkKeys, checkPads, checkStrings, isChordHand, resetMotion } from "./instruments.js";
 import { layout, resize } from "./layout.js";
-import { toggleRecord, updateRecButton } from "./recorder.js";
+import { stopRecording, toggleRecord, updateRecButton } from "./recorder.js";
 import { drawChordZone, drawHand, drawKeys, drawPads, drawSparks, drawStrings, drawVideo, drawWatermark } from "./render.js";
 import { saveSettings, settings } from "./settings.js";
 import { state } from "./state.js";
@@ -31,6 +31,23 @@ function updateChord(chordHand) {
 }
 
 let frames = 0, fpsT = performance.now(), hands = [];
+let frameId;
+
+function cameraStopped() {
+  cancelAnimationFrame(frameId);
+  stopRecording();
+  video.srcObject = null;
+  hands = [];
+  handsEl.textContent = "hands 0";
+  state.sparks.length = 0;
+  helpDialog.close();
+  toggleSettings(false);
+  coachEl.hidden = true;
+  bar.hidden = true;
+  startScreen.hidden = false;
+  showStartError("The camera stopped. Reconnect it or allow camera access, then try again.");
+  startBtn.focus();
+}
 
 function loop() {
   const now = performance.now();
@@ -67,7 +84,7 @@ function loop() {
     audioStateEl.textContent = "audio " + audioState();
     frames = 0; fpsT = now;
   }
-  requestAnimationFrame(loop);
+  frameId = requestAnimationFrame(loop);
 }
 
 const nextFrame = () => new Promise(requestAnimationFrame);
@@ -78,22 +95,25 @@ async function start() {
     await startAudio();
 
     showStep("camera");
-    await startCamera();
+    const track = await startCamera();
     resize();
 
     showStep("model");
-    await loadHandModel();
+    if (!isTracking()) await loadHandModel();
 
     showStep("sound");
     await nextFrame();                    // let the step render before the synchronous synthesis below
+    if (track.readyState === "ended") return cameraStopped();
     for (const m of new Set([...OPEN, ...Object.values(CHORDS).flat(), ...HARP])) if (m != null) pluckBuffer(m);
     for (let m = PIANO_LOW; m <= PIANO_LOW + 12 * PIANO_OCTAVES; m++) pianoBuffer(m);
 
-    startScreen.remove();
+    track.addEventListener("ended", cameraStopped, { once: true });
+    startScreen.hidden = true;
     bar.hidden = false;
     setMode(settings.mode);
     playNote(52, 0.6);
-    requestAnimationFrame(loop);
+    frames = 0; fpsT = performance.now();
+    frameId = requestAnimationFrame(loop);
   } catch (err) {
     stopCamera();
     showStartError(CAMERA_ERRORS[err.name] || "Something went wrong: " + err.message);
@@ -118,7 +138,7 @@ window.addEventListener("keydown", e => {
   // Leave Escape to the native dialog so it doesn't close settings behind it.
   if (helpDialog.open && !["h", "?"].includes(e.key.toLowerCase())) return;
   if (e.key === "Escape") return toggleSettings(false);
-  if (!isTracking() || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (bar.hidden || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   if (e.target instanceof HTMLInputElement && e.target.type !== "checkbox") return;
   const action = SHORTCUTS[e.key.toLowerCase()];
   if (!action) return;

@@ -11,9 +11,14 @@ function warnBeforeLeaving(event) {
 }
 
 export function toggleRecord() {
-  if (recorder) recorder.stop();
-  else if (countdownTimer) stopCountdown();
-  else startCountdown();
+  if (recorder || countdownTimer) return stopRecording();
+  startCountdown();
+  updateRecButton(performance.now());
+}
+
+export function stopRecording() {
+  if (countdownTimer) stopCountdown();
+  if (recorder && recorder.state !== "inactive") recorder.stop();
   updateRecButton(performance.now());
 }
 
