@@ -109,6 +109,18 @@ If the camera stops while you play, Air Strings saves any active recording and r
 - A webcam
 - Good, even lighting helps tracking
 
+## Ghost Hunt
+
+`game.html` is a shooting game built on the same hand tracking. Every hand is a pistol, so two players can use four hands at once.
+
+- **Aim:** point your index finger with your thumb up. The crosshair follows your fingertip.
+- **Fire:** snap your thumb down, like the hammer of a pistol. Raise it again to reload.
+- **Score:** shots from the left half of the screen count for player 1, shots from the right half for player 2. Small gold ghosts are worth 20 points, large blue ones 10. The result shows each player's hit rate.
+
+A round lasts 60 seconds. Shoot the big ghost to start, and again to replay. The best score is saved in your browser.
+
+The trigger thresholds (`THUMB_SNAP`, `THUMB_MIN_DROP`), `AIM_ASSIST_PX` and `ROUND_SECONDS` live in `assets/js/config.js`. Run `node tests/shooter.test.mjs` to check the gesture and hit logic.
+
 ## How it works
 
 1. [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) detects up to two hands and 21 landmarks per hand on each video frame. If the GPU fails to initialize, Air Strings retries on the CPU.
@@ -120,6 +132,7 @@ If the camera stops while you play, Air Strings saves any active recording and r
 
 ```
 index.html              page markup
+game.html               Ghost Hunt, a two-player shooting game
 assets/
   css/main.css          styles
   js/main.js            entry point: start-up, mode switching, shortcuts, main loop
@@ -134,6 +147,8 @@ assets/
   js/layout.js          screen sizing and string, pad and key positions
   js/state.js           shared state
   js/dom.js             element references and the on-screen log
+  js/game.js            Ghost Hunt entry point: ghosts, rounds, scores and drawing
+  js/shooter.js         pistol gesture, hand matching and hit detection
   img/                  favicon and social preview image
 docs/screenshots/        README demo GIF and screenshots (not deployed)
 ```

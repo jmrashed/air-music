@@ -56,3 +56,18 @@ export const COPYRIGHT = "© 2026 jmrashed";
 export const SITE_URL = "jmrashed.github.io/air-music";
 export const REPO = "jmrashed/air-music";
 export const REPO_STATS_CACHE_MS = 60 * 60 * 1000;
+
+// ---------- Ghost Hunt (game.html) ----------
+export const GAME_HANDS = 4;             // two players, two pistols each
+export const ROUND_SECONDS = 60;
+export const MAX_GHOSTS = 6;
+// The trigger adapts to each hand: a shot is a quick drop of the thumb from wherever that hand was holding it. See trigger in shooter.js.
+export const THUMB_SNAP = 0.75;          // fire when thumb openness falls below this fraction of its recent peak...
+export const THUMB_MIN_DROP = 0.12;      // ...and has dropped at least this much, so tracking jitter cannot fire
+export const THUMB_REARM = 0.07;         // lift the thumb this far off its lowest point to reload
+export const THUMB_PEAK_DECAY_PER_S = 0.4;   // the peak sinks slowly, so only a quick snap counts, not a hand turning
+export const SHOT_COOLDOWN_MS = 180;
+export const HAND_GRACE_MS = 250;        // a hand lost for a few frames keeps its crosshair and trigger state
+export const GAME_TRACKING_CONFIDENCE = 0.35;   // below MediaPipe's 0.5 default: a hand pointing at the camera is hard to see
+export const AIM_LAG_MS = 90;            // snapping the thumb jerks the fingertip, so a shot lands where the hand aimed just before
+export const AIM_ASSIST_PX = 30;

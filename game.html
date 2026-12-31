@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Hunt · Air Strings</title>
+<meta name="description" content="A two-player webcam shooting game. Every hand is a pistol: aim with your finger, snap your thumb to fire.">
+<meta name="author" content="jmrashed">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://jmrashed.github.io/air-music/game.html">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<video id="video" playsinline muted></video>
+<canvas id="canvas" aria-hidden="true"></canvas>
+
+<header id="gameHud" hidden>
+  <div class="score" style="--c: #4dabf7"><span>Player 1</span><b id="score1" aria-live="polite">0</b></div>
+  <div class="clock"><b id="clock" role="timer">60</b><span>Best <span id="best">0</span></span></div>
+  <div class="score right" style="--c: #ffa94d"><span>Player 2</span><b id="score2" aria-live="polite">0</b></div>
+</header>
+
+<nav id="gameNav" hidden aria-label="Game">
+  <a class="pill link" href="./">&larr; Instruments</a>
+  <button id="fsBtn" class="pill icon" aria-label="Fullscreen" title="Fullscreen (F)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+</nav>
+
+<section id="result" class="panel" hidden aria-labelledby="resultTitle" aria-live="assertive">
+  <h2 id="resultTitle"></h2>
+  <p id="resultText"></p>
+  <button id="againBtn" class="primary">Play again</button>
+  <small>or shoot the ghost</small>
+</section>
+
+<div id="coach" hidden role="status">
+  <b>Show your hands to the camera</b>
+  <span>Stand back until both players fit in the picture, in good light.</span>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<main id="start">
+  <div class="card">
+    <img class="logo" src="assets/img/favicon.svg" alt="" width="64" height="64">
+    <h1>Ghost Hunt</h1>
+    <p class="tagline">Every hand is a pistol. One or two players, up to four hands, sixty seconds of ghosts.</p>
+    <ul class="modes three">
+      <li style="--c: #4dabf7"><b>Aim</b><span>Point your index finger with your thumb up. The crosshair follows your fingertip.</span></li>
+      <li style="--c: #ff6b6b"><b>Fire</b><span>Flick your thumb down, like the hammer of a pistol. A small, quick flick is enough. Lift it to reload.</span></li>
+      <li style="--c: #ffa94d"><b>Score</b><span>Player 1 stands on the left, player 2 on the right. Small gold ghosts are worth double.</span></li>
+    </ul>
+    <button id="startBtn" class="primary">Start hunting</button>
+    <ol id="steps" hidden aria-label="Loading">
+      <li data-step="camera">Camera</li>
+      <li data-step="model">Hand tracking</li>
+    </ol>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p class="privacy">Your video never leaves this device. Works best in Chrome or Edge, in a well-lit room.</p>
+    <p class="credit"><a href="./">&larr; Back to the instruments</a> · © 2026 <a href="https://github.com/jmrashed" target="_blank" rel="noopener">jmrashed</a> · MIT License</p>
+  </div>
+</main>
+
+<script type="module" src="assets/js/game.js"></script>
+</body>
+</html>

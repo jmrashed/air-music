@@ -188,3 +188,20 @@ export function playPiano(midi, velocity, pan = 0) {
   src.connect(filter).connect(gain).connect(panner(pan));
   src.start();
 }
+
+// Gunshot: a bright crack, a body of low-passed noise and a chest thump. The shared reverb supplies the tail.
+export function playShot(pan) {
+  if (audio.state !== "running") audio.resume();
+  const t = audio.currentTime, out = panner(pan);
+  noise("highpass", 3000, 0.05, 1.0, t, out);
+  noise("lowpass", 1400, 0.28, 1.1, t, out);
+  tone("sine", 170, 45, 0.22, 1.0, t, out);
+}
+
+// A ghost dying: a falling wail with a breathy whoosh, just after the shot so both are heard.
+export function playGhostDie(pan) {
+  const t = audio.currentTime + 0.05, out = panner(pan);
+  tone("sine", 950, 160, 0.7, 0.35, t, out);
+  tone("triangle", 1425, 230, 0.55, 0.15, t, out);
+  noise("bandpass", 900, 0.5, 0.25, t, out);
+}
