@@ -1,6 +1,6 @@
 import { CHORDS, CHORD_BY_FINGERS, HARP, MODE_HINTS, OPEN, PIANO_LOW, PIANO_OCTAVES } from "./config.js";
 import { audioState, isAudioReady, pianoBuffer, playNote, pluckBuffer, startAudio } from "./audio.js";
-import { audioStateEl, bar, fpsEl, handsEl, log, modeButtons, recBtn, startBtn, startScreen } from "./dom.js";
+import { audioStateEl, bar, fpsEl, handsEl, helpDialog, log, modeButtons, recBtn, startBtn, startScreen } from "./dom.js";
 import { checkKeys, checkPads, checkStrings, isChordHand, resetMotion } from "./instruments.js";
 import { layout, resize } from "./layout.js";
 import { toggleRecord, updateRecButton } from "./recorder.js";
@@ -114,6 +114,8 @@ const SHORTCUTS = {
 };
 
 window.addEventListener("keydown", e => {
+  // Leave Escape to the native dialog so it doesn't close settings behind it.
+  if (helpDialog.open && !["h", "?"].includes(e.key.toLowerCase())) return;
   if (e.key === "Escape") return toggleSettings(false);
   if (!isTracking() || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   if (e.target instanceof HTMLInputElement && e.target.type !== "checkbox") return;

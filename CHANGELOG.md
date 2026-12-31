@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Explain how to enable camera access on an insecure page instead of displaying a JavaScript error.
+- Opening help no longer lets keyboard shortcuts change instruments or start recording behind the dialog.
 
 ## [1.0.0] - 2026-12-30
 

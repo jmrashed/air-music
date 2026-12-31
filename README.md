@@ -72,7 +72,7 @@
 | `1` / `2` / `3` / `4` | Switch to guitar / harp / drums / piano |
 | `R` | Start recording after a 3 second countdown; press again to cancel or stop |
 | `S` | Open settings (volume, sensitivity, tracking stats) |
-| `H` or `?` | Show how to play |
+| `H` or `?` | Toggle How to play. Other app shortcuts pause until you close the dialog. |
 | `F` | Toggle fullscreen |
 | `D` | Toggle tracking stats |
 | `Esc` | Close settings or help |
