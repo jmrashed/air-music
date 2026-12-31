@@ -5,9 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
 ### Changed
 
 - Hand tracking now falls back to the CPU if GPU setup fails. Press `D` to see which one is active.
+- Closing or reloading the page during a recording asks for confirmation first.
 
 ### Fixed
 
@@ -15,10 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Opening help no longer lets keyboard shortcuts change instruments or start recording behind the dialog.
 - Canvas sparks now follow the system reduced motion setting, including changes during play.
 - A failed startup now stops all camera tracks before showing the retry prompt.
-
-### Fixed
-
 - If the camera disconnects during play, Air Strings saves the recording and lets you reconnect without reloading the page.
+- Recording filenames use the local date and time instead of UTC.
 
 ## [1.0.0] - 2026-12-30
 

@@ -148,6 +148,20 @@ Hand tracking runs entirely in your browser. The page downloads the MediaPipe li
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
+## Contributors
+
+Thank you to everyone who has helped make Air Strings better. 🙌
+
+| Contributor | Contributions |
+| --- | --- |
+| [<img src="https://github.com/jmrashed.png?size=48" width="24" height="24" alt=""> jmrashed](https://github.com/jmrashed) | Creator and maintainer |
+| [<img src="https://github.com/AshHubMaker.png?size=48" width="24" height="24" alt=""> AshHubMaker](https://github.com/AshHubMaker) | Camera access message, shortcuts behind the help dialog, reduced motion sparks, camera release after a failed start |
+| [<img src="https://github.com/Rockdrigo0806.png?size=48" width="24" height="24" alt=""> Rockdrigo0806](https://github.com/Rockdrigo0806) | CPU fallback for hand tracking, camera disconnect recovery |
+| [<img src="https://github.com/daniellizhengdong.png?size=48" width="24" height="24" alt=""> Daniel1231](https://github.com/daniellizhengdong) | Local time in recording filenames |
+| [<img src="https://github.com/swanandpatil9195.png?size=48" width="24" height="24" alt=""> Swanand Patil](https://github.com/swanandpatil9195) | Warning before leaving during a recording |
+
+Want to see your name here? Pick an [open issue](https://github.com/jmrashed/air-music/issues) and read [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE) © jmrashed
