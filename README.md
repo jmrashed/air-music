@@ -75,7 +75,7 @@
 | `S` | Open settings (volume, sensitivity, tracking stats) |
 | `H` or `?` | Toggle How to play. Other app shortcuts pause until you close the dialog. |
 | `F` | Toggle fullscreen |
-| `D` | Toggle tracking stats |
+| `D` | Toggle tracking stats, including whether hand tracking uses the GPU or CPU |
 | `Esc` | Close settings or help |
 
 Every action also has a button in the top bar.
@@ -109,7 +109,7 @@ When testing from a phone, use an HTTPS address. A plain HTTP link to your compu
 
 ## How it works
 
-1. [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) detects up to two hands and 21 landmarks per hand on each video frame.
+1. [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) detects up to two hands and 21 landmarks per hand on each video frame. If the GPU fails to initialize, Air Strings retries on the CPU.
 2. Fingertip speed and position are checked against the strings or pads on screen. Crossing a string or hitting a pad above a minimum speed triggers a note.
 3. Notes are synthesized with the Web Audio API: Karplus-Strong plucked strings for guitar and harp, additive synthesis with inharmonic partials for piano, and oscillators and filtered noise for drums.
 4. The video, overlays and audio are drawn to one canvas and recorded with `MediaRecorder`.

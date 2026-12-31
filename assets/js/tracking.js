@@ -1,6 +1,6 @@
 import { FilesetResolver, HandLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 import { MEDIAPIPE_URL, MODEL_URL } from "./config.js";
-import { video } from "./dom.js";
+import { delegateEl, video } from "./dom.js";
 
 let landmarker = null;
 
@@ -39,11 +39,19 @@ export async function startCamera() {
 
 export async function loadHandModel() {
   const fileset = await FilesetResolver.forVisionTasks(`${MEDIAPIPE_URL}/wasm`);
-  landmarker = await HandLandmarker.createFromOptions(fileset, {
-    baseOptions: { modelAssetPath: MODEL_URL, delegate: "GPU" },
+  const create = delegate => HandLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath: MODEL_URL, delegate },
     runningMode: "VIDEO",
     numHands: 2,
   });
+  let delegate = "GPU";
+  try {
+    landmarker = await create(delegate);
+  } catch {
+    delegate = "CPU";
+    landmarker = await create(delegate);
+  }
+  delegateEl.textContent = delegate;
 }
 
 let lastVideoTime = -1;

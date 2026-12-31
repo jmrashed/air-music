@@ -28,6 +28,7 @@ export const countdownEl = $("countdown");
 export const toastEl = $("toast");
 
 export const hud = $("hud");
+export const delegateEl = $("delegate");
 export const fpsEl = $("fps");
 export const handsEl = $("hands");
 export const audioStateEl = $("audioState");
