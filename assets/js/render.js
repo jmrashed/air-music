@@ -2,7 +2,7 @@ import { COPYRIGHT, CHORD_BY_FINGERS, CHORD_ZONE, HAND_CONNECTIONS, PIANO_TIPS, 
 import { ctx, video } from "./dom.js";
 import { noteFor, noteName } from "./instruments.js";
 import { toScreen } from "./layout.js";
-import { state, view } from "./state.js";
+import { reducedMotion, state, view } from "./state.js";
 
 const UI_FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif";
 
@@ -144,6 +144,10 @@ export function drawKeys() {
 
 export function drawSparks() {
   const { sparks } = state;
+  if (reducedMotion.matches) {
+    sparks.length = 0;
+    return;
+  }
   for (let i = sparks.length - 1; i >= 0; i--) {
     const p = sparks[i];
     p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.life -= 0.03;

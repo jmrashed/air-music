@@ -1,4 +1,6 @@
 // Shared mutable state, read and written by the other modules.
+export const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 export const state = {
   W: 0,
   H: 0,

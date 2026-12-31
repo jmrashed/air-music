@@ -60,6 +60,7 @@
 - **Drums**: a seven-piece kit (hi-hat, crash, snare, tom, kick, floor tom, ride); strike down onto a pad like hitting it with a stick.
 - **Piano**: two octaves from middle C; hold your hands over the keys and tap a finger down to press the key under it.
 - **Recording**: a 3 second countdown, then the canvas and audio are captured as a video file (MP4 or WebM, depending on the browser).
+- With reduced motion enabled, sparks are hidden. Strings still vibrate and pads and keys still light up.
 - Velocity-sensitive: faster movement plays louder.
 - Adjustable volume and sensitivity, remembered between visits along with the last instrument.
 - On-screen guidance: a prompt when no hand is visible, a tip for each instrument and a chord chart in the chord zone.

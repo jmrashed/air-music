@@ -3,7 +3,7 @@ import { log } from "./dom.js";
 import { playDrum, playNote, playPiano } from "./audio.js";
 import { toScreen } from "./layout.js";
 import { minSpeed } from "./settings.js";
-import { state } from "./state.js";
+import { reducedMotion, state } from "./state.js";
 
 const prevTips = new Map();       // "hand:tip" -> {x, y, t}
 
@@ -37,6 +37,7 @@ function velocityOf(speed) {
 }
 
 function burst(x, y, color, count) {
+  if (reducedMotion.matches) return;
   for (let k = 0; k < count; k++) {
     state.sparks.push({ x, y, vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, life: 1, color });
   }
