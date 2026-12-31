@@ -97,7 +97,7 @@ python3 -m http.server 8000
 # or: npx serve .
 ```
 
-Open http://localhost:8000, click **Start playing** and allow camera access.
+Open http://localhost:8000, click **Start playing** and allow camera access. If startup fails, the app releases the camera. Click **Try again** to reconnect.
 
 When testing from a phone, use an HTTPS address. A plain HTTP link to your computer’s LAN address will not give the browser camera access.
 

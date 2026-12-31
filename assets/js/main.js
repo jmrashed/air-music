@@ -8,7 +8,7 @@ import { drawChordZone, drawHand, drawKeys, drawPads, drawSparks, drawStrings, d
 import { saveSettings, settings } from "./settings.js";
 import { state } from "./state.js";
 import { showRepoStats } from "./github.js";
-import { CAMERA_ERRORS, countExtendedFingers, detectHands, isTracking, loadHandModel, startCamera } from "./tracking.js";
+import { CAMERA_ERRORS, countExtendedFingers, detectHands, isTracking, loadHandModel, startCamera, stopCamera } from "./tracking.js";
 import { initControls, showStartError, showStep, toast, toggleFullscreen, toggleHelp, toggleSettings, toggleStats, updateCoach } from "./ui.js";
 
 function setMode(next) {
@@ -95,6 +95,7 @@ async function start() {
     playNote(52, 0.6);
     requestAnimationFrame(loop);
   } catch (err) {
+    stopCamera();
     showStartError(CAMERA_ERRORS[err.name] || "Something went wrong: " + err.message);
     console.error(err);
   }
