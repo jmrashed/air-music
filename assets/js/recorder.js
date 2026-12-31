@@ -41,6 +41,19 @@ function stopCountdown() {
   countdownEl.hidden = true;
 }
 
+export function formatRecordingFilename(ext, date = new Date()) {
+  const pad = n => String(n).padStart(2, "0");
+  const stamp = [
+    date.getFullYear(),
+    pad(date.getMonth() + 1),
+    pad(date.getDate()),
+    pad(date.getHours()),
+    pad(date.getMinutes()),
+    pad(date.getSeconds()),
+  ].join("-");
+  return `air-strings-${stamp}.${ext}`;
+}
+
 function startRecording() {
   const videoTrack = canvas.captureStream(30).getVideoTracks()[0];
   const stream = new MediaStream([videoTrack, ...recordingAudioTracks()]);
@@ -61,7 +74,7 @@ function startRecording() {
     const blob = new Blob(chunks, { type: rec.mimeType });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `air-strings-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.${ext}`;
+    a.download = formatRecordingFilename(ext);
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     recorder = null;
