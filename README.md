@@ -98,6 +98,8 @@ python3 -m http.server 8000
 
 Open http://localhost:8000, click **Start playing** and allow camera access.
 
+When testing from a phone, use an HTTPS address. A plain HTTP link to your computer’s LAN address will not give the browser camera access.
+
 ### Requirements
 
 - A recent Chromium-based browser, Firefox or Safari with WebGL and Web Audio

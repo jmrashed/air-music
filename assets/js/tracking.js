@@ -7,6 +7,8 @@ let landmarker = null;
 export const isTracking = () => Boolean(landmarker);
 
 export const CAMERA_ERRORS = {
+  InsecureContextError: "Camera access requires HTTPS or localhost. Open the https:// version of this page or use localhost on this device.",
+  CameraUnavailableError: "This browser doesn't support camera access. Try a different browser.",
   NotReadableError: "Your camera is busy. Close other apps or tabs using it (Zoom, Meet, another Air Strings tab), then try again.",
   NotAllowedError: "Camera permission was blocked. Allow the camera from the icon in the address bar, then try again.",
   NotFoundError: "No camera was found. Connect a webcam and try again.",
@@ -14,6 +16,8 @@ export const CAMERA_ERRORS = {
 
 // Some drivers refuse specific resolutions, so fall back to whatever the camera offers.
 async function openCamera() {
+  if (!window.isSecureContext) throw new DOMException("Insecure page", "InsecureContextError");
+  if (!navigator.mediaDevices?.getUserMedia) throw new DOMException("Camera API unavailable", "CameraUnavailableError");
   try {
     return await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" }, audio: false });
   } catch (err) {

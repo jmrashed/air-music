@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Explain how to enable camera access on an insecure page instead of displaying a JavaScript error.
+
 ## [1.0.0] - 2026-12-30
 
 First public release.
