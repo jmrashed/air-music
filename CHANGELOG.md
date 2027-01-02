@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Pull requests now run `node --test` to check finger counting, saved settings, piano layout and the existing shooter tests.
 - Ghost Hunt (`game.html`): a 60 second shooting game for one or two players. Every hand is a pistol, up to four at once. Aim with your index finger, snap your thumb down to fire. Scores are kept per player and the best score is saved between visits.
 
 ### Changed
