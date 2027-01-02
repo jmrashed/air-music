@@ -1,5 +1,6 @@
-import { CHORD_ZONE, HARP, OPEN, PADS, PAD_RADIUS, PIANO_LOW, PIANO_OCTAVES } from "./config.js";
+import { CHORD_ZONE, HARP, OPEN, PADS, PAD_RADIUS } from "./config.js";
 import { canvas, ctx, video } from "./dom.js";
+import { pianoKeys } from "./piano.js";
 import { state, view } from "./state.js";
 
 export function resize() {
@@ -42,23 +43,4 @@ export function layout() {
   for (let i = 0; i < n; i++) {
     state.strings.push({ i, y: top + (bottom - top) * (i / (n - 1)), x0, x1: W * 0.97, amp: 0, phase: 0, lastHit: 0, color: `hsl(${(i / n) * 300}, 90%, 65%)` });
   }
-}
-
-const SHARPS = [1, 3, 6, 8, 10];
-
-// White keys span the screen; black keys sit on the boundaries between them, on top.
-function pianoKeys(W, H) {
-  const last = PIANO_LOW + 12 * PIANO_OCTAVES;
-  let whites = 0;
-  for (let m = PIANO_LOW; m <= last; m++) if (!SHARPS.includes(m % 12)) whites++;
-  const x0 = W * 0.04, ww = (W * 0.92) / whites, top = H * 0.5, wh = H * 0.4;
-  const keys = [];
-  let wi = 0;
-  for (let m = PIANO_LOW; m <= last; m++) {
-    const black = SHARPS.includes(m % 12);
-    const w = black ? ww * 0.6 : ww;
-    keys.push({ midi: m, black, x: black ? x0 + wi * ww - w / 2 : x0 + wi * ww, y: top, w, h: black ? wh * 0.6 : wh, lit: 0, lastHit: 0 });
-    if (!black) wi++;
-  }
-  return keys;
 }
